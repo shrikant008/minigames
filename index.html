@@ -7,37 +7,173 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
-    <h1>🎮 Mini Game Arcade</h1>
-    <div class="game-container">
+    <h1>🎮 Mini Games 🎮</h1>
+    <div class="game-menu">
         <button id="clicker-game-btn">Clicker Game</button>
         <button id="color-game-btn">Color Change Game</button>
         <button id="guess-game-btn">Guess Number Game</button>
+        <button id="memory-game-btn">Memory Game</button>
+        <button id="rps-game-btn">Rock Paper Scissors</button> 
+    </div>
+    <div class="game-menu">
+        <button id="tictactoe-game-btn">Tic Tac Toe</button>
+        <button id="snake-game-btn">Snake Game</button>
+        <button id="mole-game-btn">Whack-a-Mole</button>
+        <button id="typing-game-btn">Typing Test</button>
+        <button id="hangman-game-btn">Hangman</button>
     </div>
 
-    <!-- Clicker Game -->
-    <div id="clicker-game" class="game-section">
-        <h2>Clicker Game</h2>
-        <p>Score: <span id="click-score">0</span></p>
-        <button id="click-button">Click Me!</button>
-        <p>Time Left: <span id="clicker-timer">10</span> sec</p>
-        <p id="clicker-result"></p>
+    <div class="game-container">
+        <!-- Instructions Panel -->
+        <div class="instructions-panel">
+            <h2>How to Play</h2>
+            <div id="game-instructions">
+                <p>Select a game from the menu to see instructions and play!</p>
+            </div>
+        </div>
+        
+        <!-- Games Container -->
+        <div class="games-wrapper">
+            <!-- Clicker Game -->
+            <div id="clicker-game" class="game-section">
+                <h2>Clicker Game</h2>
+                <p>Score: <span id="click-score">0</span></p>
+                <button id="click-button">Click Me!</button>
+                <p>Time Left: <span id="clicker-timer">10</span> sec</p>
+                <p id="clicker-result"></p>
+            </div>
+
+            <!-- Color Game -->
+            <div id="color-game" class="game-section">
+                <h2>Color Change Game</h2>
+                <div id="color-box"></div>
+            </div>
+
+            <!-- Guess Number Game -->
+            <div id="guess-game" class="game-section">
+                <h2>Guess Number Game</h2>
+                <p>Guess a number between 1 and 10:</p>
+                <input type="number" id="guess-input" min="1" max="10">
+                <button id="guess-btn">Guess</button>
+                <p id="guess-result"></p>
+            </div>
+
+            <!-- Memory Game -->
+            <div id="memory-game" class="game-section">
+                <h2>Memory Game</h2>
+                <div id="memory-board" class="memory-board"></div>
+                <p>Moves: <span id="move-count">0</span></p>
+                <p id="memory-result"></p>
+                <button id="memory-restart">Restart Game</button>
+            </div>
+
+            <!-- Rock Paper Scissors -->
+            <div id="rps-game" class="game-section">
+                <h2>Rock Paper Scissors</h2>
+                <div class="rps-choices">
+                    <button class="rps-btn" data-choice="rock">✊</button>
+                    <button class="rps-btn" data-choice="paper">✋</button>
+                    <button class="rps-btn" data-choice="scissors">✌️</button>
+                </div>
+                <div class="rps-result">
+                    <p>Your choice: <span id="player-choice"></span></p>
+                    <p>Computer's choice: <span id="computer-choice"></span></p>
+                    <p id="rps-outcome"></p>
+                    <p>Score: <span id="rps-score">0</span></p>
+                </div>
+            </div>
+
+            <!-- Tic Tac Toe -->
+            <div id="tictactoe-game" class="game-section">
+                <h2>Tic Tac Toe</h2>
+                <div id="tictactoe-board" class="tictactoe-board">
+                    <div class="cell" data-index="0"></div>
+                    <div class="cell" data-index="1"></div>
+                    <div class="cell" data-index="2"></div>
+                    <div class="cell" data-index="3"></div>
+                    <div class="cell" data-index="4"></div>
+                    <div class="cell" data-index="5"></div>
+                    <div class="cell" data-index="6"></div>
+                    <div class="cell" data-index="7"></div>
+                    <div class="cell" data-index="8"></div>
+                </div>
+                <p id="tictactoe-result"></p>
+                <button id="tictactoe-restart">Restart Game</button>
+            </div>
+
+            <!-- Snake Game -->
+            <div id="snake-game" class="game-section">
+                <h2>Snake Game</h2>
+                <canvas id="snake-canvas" width="300" height="300"></canvas>
+                <p>Score: <span id="snake-score">0</span></p>
+                <p>Use arrow keys to control the snake</p>
+                <button id="snake-start">Start Game</button>
+            </div>
+
+            <!-- Whack-a-Mole -->
+            <div id="mole-game" class="game-section">
+                <h2>Whack-a-Mole</h2>
+                <div id="mole-board" class="mole-board">
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                    <div class="mole-hole"><div class="mole"></div></div>
+                </div>
+                <p>Score: <span id="mole-score">0</span></p>
+                <p>Time Left: <span id="mole-timer">30</span> sec</p>
+                <button id="mole-start">Start Game</button>
+            </div>
+
+            <!-- Typing Test -->
+            <div id="typing-game" class="game-section">
+                <h2>Typing Speed Test</h2>
+                <p id="typing-text"></p>
+                <textarea id="typing-input" rows="4" placeholder="Start typing here..."></textarea>
+                <p>Time: <span id="typing-timer">60</span> sec</p>
+                <p>Words per minute: <span id="wpm">0</span></p>
+                <button id="typing-start">Start Test</button>
+            </div>
+
+            <!-- Hangman -->
+            <div id="hangman-game" class="game-section">
+                <h2>Hangman</h2>
+                <div id="hangman-drawing">
+                    <div class="hangman-part gallows"></div>
+                    <div class="hangman-part head"></div>
+                    <div class="hangman-part body"></div>
+                    <div class="hangman-part left-arm"></div>
+                    <div class="hangman-part right-arm"></div>
+                    <div class="hangman-part left-leg"></div>
+                    <div class="hangman-part right-leg"></div>
+                </div>
+                <p id="hangman-word"></p>
+                <div id="hangman-letters" class="letters-container"></div>
+                <p id="hangman-result"></p>
+                <button id="hangman-restart">New Word</button>
+            </div>
+        </div>
     </div>
 
-    <!-- Color Game -->
-    <div id="color-game" class="game-section">
-        <h2>Color Change Game</h2>
-        <p>Click the box to change its color:</p>
-        <div id="color-box"></div>
-    </div>
-
-    <!-- Guess Number Game -->
-    <div id="guess-game" class="game-section">
-        <h2>Guess Number Game</h2>
-        <p>Guess a number between 1 and 10:</p>
-        <input type="number" id="guess-input" min="1" max="10">
-        <button id="guess-btn">Guess</button>
-        <p id="guess-result"></p>
-    </div>
+<footer style="
+  text-align: center; 
+  padding: 15px; 
+  background: #f4f4f4; 
+  font-family: Arial, sans-serif; 
+  font-size: 14px; 
+  margin-top: 20px;
+">
+  Designed & Developed by 
+  <a href="https://www.linkedin.com/in/shrikant008/" 
+     target="_blank" 
+     style="color: #0077b5; text-decoration: none; font-weight: bold;">
+    Shrikant Ratnaparkhi
+  </a>
+</footer>
 
    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
     <script src="assets/js/script.js"></script>

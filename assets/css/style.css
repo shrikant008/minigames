@@ -1,19 +1,30 @@
+/* style.css */
 body {
-    font-family: Arial, sans-serif;
+    font-family: 'Arial Rounded MT Bold', 'Arial', sans-serif;
     text-align: center;
     background: linear-gradient(to right, #74ebd5, #ACB6E5);
     min-height: 100vh;
     margin: 0;
     padding: 20px;
+    color: #333;
 }
 
 h1 {
     color: #333;
     margin-bottom: 30px;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+}
+
+.game-menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 30px;
 }
 
 button {
-    padding: 10px 20px;
+    padding: 12px 20px;
     margin: 5px;
     font-size: 16px;
     cursor: pointer;
@@ -22,20 +33,50 @@ button {
     background-color: #ff7f50;
     color: white;
     transition: all 0.2s;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 button:hover {
-    transform: scale(1.1);
+    transform: translateY(-3px);
     background-color: #ff6347;
+    box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+button:disabled {
+    background-color: #cccccc;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.game-container {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 30px;
+}
+
+.instructions-panel {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 15px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    text-align: left;
+    max-width: 300px;
+}
+
+.games-wrapper {
+    flex: 2;
 }
 
 .game-section {
     display: none;
-    margin-top: 30px;
     background: white;
-    padding: 20px;
+    padding: 25px;
     border-radius: 15px;
-    box-shadow: 0 0 15px rgba(0,0,0,0.3);
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+    margin-bottom: 20px;
 }
 
 #color-box {
@@ -46,12 +87,264 @@ button:hover {
     cursor: pointer;
     border-radius: 15px;
     transition: background 0.3s;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
 }
 
-input[type="number"] {
-    padding: 8px;
+input[type="number"], textarea {
+    padding: 10px;
     font-size: 16px;
-    width: 60px;
-    border-radius: 5px;
+    border-radius: 8px;
     border: 1px solid #ccc;
+    margin: 10px 0;
+    width: 80%;
+    max-width: 300px;
+}
+
+/* Memory Game Styles */
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 400px;
+}
+
+.memory-card {
+    height: 80px;
+    background-color: #ff7f50;
+    border-radius: 8px;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    color: transparent;
+    transition: all 0.3s;
+}
+
+.memory-card.flipped {
+    background-color: white;
+    color: #333;
+    transform: rotateY(180deg);
+}
+
+.memory-card.matched {
+    background-color: #90EE90;
+    color: #333;
+    cursor: default;
+}
+
+/* Tic Tac Toe Styles */
+.tictactoe-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    margin: 20px auto;
+    max-width: 300px;
+}
+
+.cell {
+    aspect-ratio: 1;
+    background-color: #f0f0f0;
+    border-radius: 8px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cell:hover {
+    background-color: #e0e0e0;
+}
+
+.cell.x::before {
+    content: "X";
+    color: #ff7f50;
+}
+
+.cell.o::before {
+    content: "O";
+    color: #3498db;
+}
+
+/* Snake Game Styles */
+#snake-canvas {
+    border: 2px solid #333;
+    border-radius: 8px;
+    background-color: #f0f0f0;
+    margin: 10px auto;
+    display: block;
+}
+
+/* Whack-a-Mole Styles */
+.mole-board {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin: 20px auto;
+    max-width: 300px;
+}
+
+.mole-hole {
+    width: 80px;
+    height: 80px;
+    background-color: #8B4513;
+    border-radius: 50%;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.mole {
+    width: 60px;
+    height: 60px;
+    background-color: #654321;
+    border-radius: 50%;
+    position: absolute;
+    bottom: -50px;
+    left: 10px;
+    transition: bottom 0.3s;
+}
+
+.mole.up {
+    bottom: 10px;
+}
+
+/* Typing Test Styles */
+#typing-text {
+    font-size: 18px;
+    line-height: 1.6;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.correct {
+    color: green;
+}
+
+.incorrect {
+    color: red;
+    text-decoration: underline;
+}
+
+/* Hangman Styles */
+#hangman-drawing {
+    width: 200px;
+    height: 250px;
+    margin: 0 auto 20px;
+    position: relative;
+}
+
+.hangman-part {
+    display: none;
+    background-color: #333;
+}
+
+.gallows {
+    height: 10px;
+    width: 100px;
+    position: absolute;
+    top: 40px;
+    left: 50px;
+}
+
+.head {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    position: absolute;
+    top: 50px;
+    left: 80px;
+    display: none;
+}
+
+.body {
+    width: 10px;
+    height: 60px;
+    position: absolute;
+    top: 90px;
+    left: 95px;
+    display: none;
+}
+
+.left-arm, .right-arm {
+    width: 40px;
+    height: 10px;
+    position: absolute;
+    top: 110px;
+    display: none;
+}
+
+.left-arm {
+    left: 55px;
+    transform: rotate(30deg);
+}
+
+.right-arm {
+    left: 95px;
+    transform: rotate(-30deg);
+}
+
+.left-leg, .right-leg {
+    width: 40px;
+    height: 10px;
+    position: absolute;
+    top: 150px;
+    display: none;
+}
+
+.left-leg {
+    left: 55px;
+    transform: rotate(-30deg);
+}
+
+.right-leg {
+    left: 95px;
+    transform: rotate(30deg);
+}
+
+.letters-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 5px;
+    margin: 20px 0;
+}
+
+.letter-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 18px;
+}
+
+#hangman-word {
+    font-size: 24px;
+    letter-spacing: 8px;
+    margin: 20px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .game-container {
+        flex-direction: column;
+    }
+    
+    .instructions-panel {
+        max-width: 100%;
+    }
+    
+    .game-menu {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    button {
+        width: 80%;
+        max-width: 250px;
+    }
 }
