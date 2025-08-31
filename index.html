@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mini Game Arcade</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <h1>🎮 Mini Game Arcade</h1>
+    <div class="game-container">
+        <button id="clicker-game-btn">Clicker Game</button>
+        <button id="color-game-btn">Color Change Game</button>
+        <button id="guess-game-btn">Guess Number Game</button>
+    </div>
+
+    <!-- Clicker Game -->
+    <div id="clicker-game" class="game-section">
+        <h2>Clicker Game</h2>
+        <p>Score: <span id="click-score">0</span></p>
+        <button id="click-button">Click Me!</button>
+        <p>Time Left: <span id="clicker-timer">10</span> sec</p>
+        <p id="clicker-result"></p>
+    </div>
+
+    <!-- Color Game -->
+    <div id="color-game" class="game-section">
+        <h2>Color Change Game</h2>
+        <p>Click the box to change its color:</p>
+        <div id="color-box"></div>
+    </div>
+
+    <!-- Guess Number Game -->
+    <div id="guess-game" class="game-section">
+        <h2>Guess Number Game</h2>
+        <p>Guess a number between 1 and 10:</p>
+        <input type="number" id="guess-input" min="1" max="10">
+        <button id="guess-btn">Guess</button>
+        <p id="guess-result"></p>
+    </div>
+
+   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
